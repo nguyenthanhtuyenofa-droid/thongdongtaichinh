@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình Thong dong tài chính - K01</title>
+<meta name="description" content="Trang giới thiệu và đăng ký một lộ trình 10 buổi online và 2 buổi trực tiếp về tài chính cá nhân và gia đình. Người đọc xem những tình huống về tiền thường gặp, điều mang về sau khóa, lý do nên học, thông tin khóa và bấm nút để mở form đăng ký. Giao diện khối xanh lục và hồng phẳng, chữ đen trên nền trắng, có thẻ 10 chỗ ngồi. Còn gọi là trang bán hàng, landing page khóa học.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#4a524e,#a9bdb3);--em:light-dark(#00a86b,#0f6e4a);--emd:light-dark(#007a4e,#5fe0ad);--pk:light-dark(#ffd6e0,#3a1f28);--pki:light-dark(#5a1a2b,#ffd6e0);--line:light-dark(#d9dedb,#1f3a2e);--soft:light-dark(#f1f8f4,#0a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:19px;margin-bottom:.3em}
+p{margin:0 0 1em}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1140px;margin:0 auto}
+.top{background:var(--em);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:clamp(18px,2vw,21px);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:999px;background:var(--pk);color:#5a1a2b;font-weight:800;font-size:18px;text-decoration:none;border:2px solid transparent}
+.btn:hover{background:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn[aria-disabled=true]{opacity:.6;pointer-events:none}
+.draft{font-size:14px;margin:10px 0 0;opacity:.85}
+.ticket{background:#fff;color:#0b0b0b;border-radius:14px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 0 -6px rgba(0,0,0,.18)}
+.ticket .k{font-size:14px;color:#4a524e;margin:0}
+.ticket .big{font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1.1;margin:2px 0 14px}
+.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.seat{aspect-ratio:1;border-radius:50% 50% 12px 12px;background:#00a86b;position:relative}
+.seat::after{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:8px;border-radius:4px;background:#007a4e}
+.seatnote{font-weight:700;margin:12px 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #d9dedb;margin-top:16px}
+.facts div{padding:12px 0;border-bottom:1px solid #d9dedb}
+.facts div:nth-child(odd){padding-right:12px}
+.facts b{display:block;font-size:19px;font-weight:800}
+.facts small{font-size:14px;color:#4a524e}
+.pain{background:var(--pk);color:var(--pki)}
+.pain h2{color:var(--pki)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.pain .cols3 div{background:var(--bg);color:var(--ink);border-radius:12px;padding:20px;font-weight:500}
+.cause{font-size:clamp(18px,2vw,21px);max-width:62ch;margin:0}
+.cause b{font-weight:800}
+.what{max-width:62ch;font-size:clamp(18px,2vw,20px)}
+.gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;counter-reset:g}
+.gain div{border-top:6px solid var(--em);background:var(--soft);padding:22px 20px;border-radius:0 0 12px 12px;font-size:18px;font-weight:700}
+.gain div::before{counter-increment:g;content:counter(g);display:block;font-size:40px;font-weight:800;color:var(--emd);line-height:1;margin-bottom:10px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.why p{color:var(--mute);margin:0}
+.why p.solo{color:var(--ink);font-weight:700;font-size:18px}
+.end{background:var(--em);color:#fff;text-align:center}
+.end .in{max-width:760px}
+.end p{font-size:18px}
+.line{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-weight:700;margin:0 0 22px}
+.end .draft{text-align:center}
+@media(max-width:820px){.hero,.cols3,.gain,.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="in hero">
+    <div>
+      <h1>Lộ trình Thong dong tài chính - K01</h1>
+      <p class="lead">Lộ trình 4 tuần giúp anh/chị sửa chuyện tiền từ gốc: soi lại tâm thức về tiền, nhìn rõ bức tranh tài chính gia đình, rồi tự lập kế hoạch xài tiền ý nghĩa cho 3–5 năm tới.</p>
+      <a class="btn cta" href="#">Đăng ký giữ chỗ</a>
+      <p class="draft" hidden></p>
+    </div>
+    <aside class="ticket" aria-label="Thông tin khóa">
+      <p class="k">Khai giảng</p>
+      <p class="big">28/12/2026</p>
+      <div class="seats" aria-hidden="true"></div>
+      <p class="seatnote">Đồng hành cùng 10 anh/chị có mong muốn thực sự.</p>
+      <div class="facts" id="facts"></div>
+    </aside>
+  </div>
+</header>
+
+<section class="band pain">
+  <div class="in">
+    <h2>Anh/chị có đang ở trong những tình huống này?</h2>
+    <div class="cols3" id="pain"></div>
+    <p class="cause">Nguyên nhân thường không nằm ở chỗ anh/chị kiếm ít. Nguyên nhân nằm ở <b>cách mình đang nghĩ về tiền</b>, và ở chỗ mình <b>chưa nhìn rõ những con số thật</b> của gia đình. Khi hai điều này chưa đổi, học thêm bao nhiêu mẹo thì tiền vẫn đến rồi đi.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Học xong, anh/chị mang về</h2>
+    <p class="what"><b>Thong dong tài chính - K01</b> là lộ trình 4 tuần giúp anh/chị soi lại tâm thức về tiền từ gốc, nhìn rõ bức tranh tài chính gia đình, rồi tự lập kế hoạch xài tiền ý nghĩa cho 3–5 năm tới.</p>
+    <div class="gain" id="gain"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Vì sao nên học lộ trình này</h2>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="in">
+    <h2>Giữ một chỗ cho anh/chị</h2>
+    <div class="line" id="line"></div>
+    <p>Form mất khoảng 3 phút. Ban tổ chức (BTC) sẽ nhắn Zalo để xác nhận chỗ cho anh/chị.</p>
+    <a class="btn cta" href="#">Đăng ký giữ chỗ</a>
+    <p class="draft" hidden></p>
+  </div>
+</section>
+
+<script>
+{
+// Dán link Google Form đăng ký (dạng https://forms.gle/... hoặc .../viewform) vào đây.
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSenIzRf6ihFtHnPDD4hfKxOw86-Pi2BUmF1Jcxxu4V69JLV2A/viewform';
+
+const facts=[["3 buổi/tuần","Nhịp học"],["10 + 2","Buổi online + gặp trực tiếp"],["437.000 VND","Phí gieo hạt"],["10 người","Số chỗ"]];
+const pain=["Làm việc chăm chỉ, thu nhập không thấp, nhưng cuối tháng vẫn không biết tiền đi đâu.","Nhắc đến tiền là thấy lo. Hai vợ chồng nói chuyện tiền là căng thẳng.","Đã đọc, đã học nhiều mẹo tiết kiệm và đầu tư, mà tiền vẫn không giữ lại được."];
+const gain=["Bức tranh tài chính chân thực của cá nhân/gia đình.","Bộ khái niệm nguồn có lợi về tiền, áp dụng ngay vào thực tế và truyền lại cho con.","Lộ trình chinh phục các mục tiêu tài chính trong 3–5 năm tới."];
+const why=[["","Đây không phải lộ trình nặng về lý thuyết mà đó còn là lộ trình đồng hành cùng anh/chị quản lý tài chính từ gốc thông qua bộ công cụ cụ thể."],["Cá nhân hóa cho từng người","Mỗi thành viên đi theo hoàn cảnh và mục tiêu tài chính của riêng mình."],["10 buổi online và 2 buổi gặp trực tiếp","Học xong, mỗi người có một lộ trình quản lý tài chính phù hợp với chính mình."]];
+const line=["Khai giảng 28/12/2026","3 buổi/tuần","10 buổi online + 2 buổi gặp trực tiếp","Phí gieo hạt 437.000 VND"];
+
+const $=id=>document.getElementById(id);
+$('facts').innerHTML=facts.map(f=>`<div><b>${f[0]}</b><small>${f[1]}</small></div>`).join('');
+document.querySelector('.seats').innerHTML='<span class="seat"></span>'.repeat(10);
+$('pain').innerHTML=pain.map(t=>`<div>${t}</div>`).join('');
+$('gain').innerHTML=gain.map(t=>`<div>${t}</div>`).join('');
+$('why').innerHTML=why.map(w=>`<div>${w[0]?`<h3>${w[0]}</h3>`:''}<p${w[0]?'':' class="solo"'}>${w[1]}</p></div>`).join('');
+$('line').innerHTML=line.map(t=>`<span>${t}</span>`).join('');
+
+const ok=/^https:\/\//.test(FORM_URL);
+document.querySelectorAll('.cta').forEach(a=>{
+  if(ok){a.href=FORM_URL;a.target='_blank';a.rel='noopener'}
+  else a.setAttribute('aria-disabled','true');
+});
+document.querySelectorAll('.draft').forEach(p=>{p.hidden=ok;p.textContent='Nháp: chưa gắn link Google Form đăng ký.'});
+}
+</script>
+</body>
+</html>
